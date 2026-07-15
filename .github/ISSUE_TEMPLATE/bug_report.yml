@@ -1,0 +1,77 @@
+name: Bug report
+description: Report a reproducible WorkspaceKit Layout problem
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Select...
+        2. Run...
+        3. Observe...
+    validations:
+      required: true
+  - type: input
+    id: layout-version
+    attributes:
+      label: WorkspaceKit Layout version or commit
+    validations:
+      required: true
+  - type: input
+    id: comfyui-version
+    attributes:
+      label: ComfyUI and frontend versions
+    validations:
+      required: true
+  - type: dropdown
+    id: workspacekit
+    attributes:
+      label: WorkspaceKit installed
+      options:
+        - Yes
+        - No
+    validations:
+      required: true
+  - type: dropdown
+    id: nodes2
+    attributes:
+      label: Nodes 2.0
+      options:
+        - Enabled
+        - Disabled
+        - Unknown
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and browser
+    validations:
+      required: true
+  - type: textarea
+    id: selection
+    attributes:
+      label: Selected object types and states
+      description: Include node count, collapsed state, groups, reroutes, locked items, and key-node state.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant console output
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues.
+          required: true
+        - label: I removed private data and secrets.
+          required: true

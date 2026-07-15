@@ -1,0 +1,26 @@
+[project]
+name = "comfyui-workspacekit-layout"
+description = "Professional node alignment, distribution, spacing, and layout tools for ComfyUI."
+version = "0.1.0a0"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+  { name = "ZiYao00" },
+]
+keywords = ["comfyui", "alignment", "layout", "nodes", "workspacekit"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/ZiYao00/ComfyUI-WorkspaceKit-Layout"
+Repository = "https://github.com/ZiYao00/ComfyUI-WorkspaceKit-Layout"
+Issues = "https://github.com/ZiYao00/ComfyUI-WorkspaceKit-Layout/issues"
+
+[tool.comfy]
+# PublisherId will be added after the Comfy Registry publisher account is confirmed.
+DisplayName = "WorkspaceKit Layout"
+Icon = ""

@@ -1,0 +1,48 @@
+name: Feature request
+description: Propose a focused node-layout improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: pain
+    attributes:
+      label: Current workflow and pain point
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed interaction and result
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Alignment
+        - Distribution
+        - Numeric spacing
+        - Size matching
+        - Key node
+        - Selection Toolbox
+        - Full panel
+        - WorkspaceKit integration
+        - Smart guides and snapping
+        - Automatic layout
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: References or mockups
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and the roadmap.
+          required: true
+        - label: This request belongs in WorkspaceKit Layout rather than the main WorkspaceKit repository.
+          required: true

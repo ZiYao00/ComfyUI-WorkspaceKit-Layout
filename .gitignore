@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
+
+# JavaScript
+node_modules/
+*.log
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ComfyUI runtime and local diagnostics
+output/
+outputs/
+temp/
+tmp/
+.ai-bridge/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
