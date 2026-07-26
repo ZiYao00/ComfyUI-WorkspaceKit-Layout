@@ -2,49 +2,44 @@
 
 [English](README.md) | 中文说明
 
-WorkspaceKit Layout 是一个面向 ComfyUI 节点画布的专业对齐与排版插件。它参考桌面设计软件的工作方式，重点解决明确的对齐基准、关键节点、数值间距、紧凑快捷工具、统一命令和可选工作区集成。
+WorkspaceKit Layout 是一个本地优先的 ComfyUI 节点对齐与排版插件。它可独立运行；安装兼容的 `ComfyUI-WorkspaceKit` 后，会自动作为 WorkspaceKit 内的 Layout 标签页运行，且不会保留重复的主侧边栏入口。
 
-> 当前状态：**仓库基础骨架 / pre-alpha**。插件已经具备可被 ComfyUI 加载的基础结构，但对齐命令和用户界面尚未正式实现。
+> 当前状态：**公开 Alpha，0.1.0a0**。它可用于聚焦测试，但不是稳定版本，也不承诺兼容所有 ComfyUI 安装环境。测试前请备份重要工作流。
 
-## 为什么要做这个项目
+## 当前本地基线
 
-现有 ComfyUI 对齐插件已经验证了完整面板、浮动工具栏、环形菜单、分布和自动布局等方向的价值。仍然可以继续优化的部分，是建立一套可维护的布局核心，并让同一批命令通过不同专业入口调用。
+当前本地版本已经提供：
 
-WorkspaceKit Layout 不只是增加一排孤立的对齐按钮，它的目标是：
+- 带 `📐` 图标的侧边栏入口与独立 Layout 面板。
+- 基于 NodeAligner 的 12 个命令：六种对齐、水平／垂直分布、最大／最小等宽、最大／最小等高。
+- 可拖动的悬浮工具条，支持驻留与选中节点时显示。
+- Top toolbar 模式，提供八个高频对齐／分布命令。
+- D 区命令图标尺寸滑块，范围 18px–25px，并在本地保存。
+- 中英文标签、提示、禁用状态，以及独立的隐藏／恢复控制。
+- 不覆盖 ComfyUI 实际 `selected_nodes` 属性的 NodeAligner 兼容选区外观层。
 
-- 提供可靠的对齐、分布、间距和尺寸操作。
-- 明确区分选区边界与关键节点基准。
-- 完整面板、Selection Toolbox、快捷键和未来环形菜单共用同一套命令。
-- 每次批量操作只产生一次撤销记录。
-- 遇到不支持的选区时安全跳过并提示。
-- 可以独立安装。
-- 安装 `ComfyUI-WorkspaceKit` 后自动进行可选集成。
+当前排版行为来自复制的 GPL-3.0 NodeAligner 基线。新的 UI 入口会转发给这套已经验证的基线；在每项行为拥有可测试的 Layout 核心替代实现之前，这是刻意保留的过渡方式。
 
-## MVP 计划
+## 产品方向
 
-- 左对齐、水平居中、右对齐、顶对齐、垂直居中和底对齐。
-- 水平与垂直分布。
-- 水平与垂直数值间距。
-- 等宽、等高和等尺寸。
-- 关键节点对齐。
-- 完整排版面板。
-- ComfyUI 官方命令与可选 Selection Toolbox 操作。
-- 独立模式与 WorkspaceKit 集成模式。
-- 可单元测试的布局计算。
+Layout 负责节点排版语义与模块内容；WorkspaceKit 负责停靠、标签组合、面板生命周期、设置聚合和工作区保存。无论独立运行还是集成运行，都必须复用同一份 Layout 的 B/C/D 内容，不能维护两套独立面板实现。
 
-## 与 WorkspaceKit 的关系
+详细方案见：[WorkspaceKit 集成与双宿主方案](docs/WORKSPACEKIT_INTEGRATION.md)。
 
-两个仓库彼此独立：
+## 当前与未来入口
 
-- 只安装 WorkspaceKit Layout，也能使用独立的 ComfyUI 入口。
-- 同时安装两个插件时，Layout 面板自动注册到 WorkspaceKit。
-- 禁用任意一个插件，都不能导致另一个插件失效。
-
-WorkspaceKit Layout 不会导入 WorkspaceKit 的私有模块。集成只依赖小型、版本化的公开接口；接口不存在或不兼容时自动回退。
+| 入口／能力 | 状态 |
+|---|---|
+| 独立侧边栏面板 | 本地可用 |
+| 悬浮工具条 | 本地可用 |
+| ComfyUI 顶部工具栏 | 本地可用 |
+| WorkspaceKit 承载的 Layout 标签 | 本地可用；启用合并后自动由 WorkspaceKit 承载 |
+| Reference／关键节点／固定间距 | 已规划 |
+| 环形菜单／自动布局 | 已规划 |
 
 ## 安装
 
-当前仓库尚未面向普通用户发布。后续开发安装方式遵循标准 ComfyUI 自定义节点结构：
+遵循 ComfyUI 标准自定义节点目录安装：
 
 ```bash
 cd ComfyUI/custom_nodes
@@ -53,26 +48,24 @@ git clone https://github.com/ZiYao00/ComfyUI-WorkspaceKit-Layout.git
 
 安装后重启 ComfyUI。
 
-## 开发前阅读
+如需获得完整的 WorkspaceKit 家族体验，建议同时安装 [ComfyUI-WorkspaceKit](https://github.com/ZiYao00/ComfyUI-WorkspaceKit)。Layout 独立安装时仍可正常使用；安装兼容的 WorkspaceKit 后，它会自动作为 `📐 排版` 标签被承载，不会保留重复的主侧边栏入口。
 
+## 当前限制
+
+- 当前是早期公开 Alpha。请优先在复制的工作流或测试 ComfyUI 包中验证。
+- 12 个基础对齐、分布和尺寸命令已可用；Reference、关键节点、固定间距、环形菜单和自动布局仍在规划中。
+- 已在测试包验收 WorkspaceKit 承载模式与关闭集成后的独立模式；真正只安装 Layout 的 Vendor 视觉验收仍是明确的后续验证项。
+
+## 文档
+
+- [文档索引](docs/README.md)
 - [产品需求](docs/PRODUCT_REQUIREMENTS.md)
 - [架构说明](docs/ARCHITECTURE.md)
+- [WorkspaceKit 集成与双宿主方案](docs/WORKSPACEKIT_INTEGRATION.md)
+- [实施标准](docs/IMPLEMENTATION_STANDARD.md)
 - [路线图](ROADMAP.md)
-- [贡献说明](CONTRIBUTING.md)
-- [Codex / Agent 规则](AGENTS.md)
+- [第三方通知](THIRD_PARTY_NOTICES.md)
 
-## 灵感与致谢
+## 许可证与来源记录
 
-产品和交互研究可能参考：
-
-- ComfyUI-Align
-- ComfyUI-NodeAligner
-- ComfyUI-AlignLayout
-- Adobe Photoshop 与 Illustrator 的对齐和面板工作方式
-- ComfyUI 官方前端扩展 API
-
-当前仓库基础骨架没有包含上述对齐插件的实现代码。后续如复制或改造第三方代码，必须在 `THIRD_PARTY_NOTICES.md` 中记录来源、commit、范围、修改和许可证。
-
-## 许可证
-
-MIT License。第三方代码继续遵守其原始许可证。
+仓库采用 GPL-3.0。NodeAligner 是获准的 GPL-3.0 代码基线；复制或改造的代码必须保留来源记录。ComfyUI-Align 与 ComfyUI-AlignLayout 在获得兼容许可前仅用于研究。详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

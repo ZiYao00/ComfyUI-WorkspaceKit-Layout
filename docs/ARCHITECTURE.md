@@ -36,6 +36,33 @@ ComfyUI-WorkspaceKit-Layout
 
 The exact test runner and module layout should be selected after auditing the existing local development environment and current ComfyUI frontend conventions. The layer boundaries are required even if filenames differ.
 
+## Migration topology
+
+The tree above is the target, not permission to rewrite the first version from scratch. The first implementation starts with a compatibility-owned NodeAligner baseline, preserving the fixed upstream behavior and provenance. Only after characterization tests exist may one responsibility at a time move from that baseline into `selection-service`, `geometry-service`, operation modules, `command-registry`, or `undo-adapter`.
+
+The compatibility baseline remains an explicit boundary during migration. New UI surfaces call the baseline operation until its replacement has identical tested behavior; they must not create a parallel, independently implemented algorithm.
+
+### Current migration status — 2026-07-24
+
+The current implementation is deliberately between the baseline and target
+architecture. It must be described accurately:
+
+| Responsibility | Current owner | Migration state |
+| --- | --- | --- |
+| Supported modern-node selection | `web/core/selection-service.js` | Layout-owned adapter; it exposes a stable node list to all current command surfaces. |
+| Visual/logical node bounds | `web/core/geometry-service.js` | Layout-owned. The six alignments and two distributions use its measured visual bounds, including collapsed nodes. |
+| Position-command invocation and node mutation | `web/legacy/nodealigner/node_info.js` | GPL-derived compatibility shell. It calls Geometry Service for calculation, then still applies direct legacy node mutations. |
+| Equal maximum/minimum width and height | `web/legacy/nodealigner/node_info.js` | Still fully baseline behavior; saved size, not collapsed visual size, is the intended current semantic. |
+| Stable command IDs and entry-point routing | `web/core/legacy-command-registry.js` | Layout-owned registry, but it forwards execution to legacy toolbar buttons. |
+| Panel, Top toolbar, standalone/WorkspaceKit hosts, localization | Layout UI and adapters | Layout-owned/adapted WorkspaceKit presentation infrastructure; no NodeAligner operation algorithm is duplicated there. |
+| Atomic change-set and independent Undo Adapter | Not yet extracted | The compatibility bridge brackets the legacy mutation in ComfyUI's change tracker; a direct Layout operation pipeline has not yet replaced it. |
+
+Therefore the eight position commands have migrated their geometry calculation,
+but have **not** fully migrated their execution pipeline. A command is only
+considered independent of NodeAligner after it no longer invokes a legacy
+toolbar button or legacy mutation method and has matching behavior, undo, and
+real-canvas tests.
+
 ## Layout Engine
 
 The Layout Engine accepts normalized immutable items and returns a change set. It does not access the DOM, `window`, ComfyUI, LiteGraph, localStorage, or undo state.
@@ -136,15 +163,7 @@ Any unavoidable monkey patch must be minimal, guarded against duplicate applicat
 
 ## WorkspaceKit Adapter
 
-Integration sequence:
-
-1. Check for `window.WorkspaceKit`.
-2. Verify compatible `apiVersion`.
-3. Register the full panel.
-4. If the API is absent, listen for `workspacekit:ready`.
-5. If registration never becomes available, use standalone mode.
-6. Prevent duplicate panel instances.
-7. Unregister and clean listeners when disposed.
+The approved dual-host lifecycle, Provider contract, load-order protocol, duplicate-panel policy, settings ownership, and test matrix are defined in [WorkspaceKit Integration and Dual-Host Plan](WORKSPACEKIT_INTEGRATION.md). This section is intentionally a boundary rather than a second API specification.
 
 The adapter does not access WorkspaceKit private state.
 

@@ -40,6 +40,6 @@ Include:
 
 ## Third-party code
 
-Do not copy implementation code from reference plugins until the license is checked. Record source repository, file, commit, license, copied scope, and modifications in `THIRD_PARTY_NOTICES.md`.
+NodeAligner is the approved GPL-3.0 baseline; use Copy First, Refactor Second and record source repository, file, commit, license, copied scope, and modifications in `THIRD_PARTY_NOTICES.md`. ComfyUI-Align and ComfyUI-AlignLayout remain research-only until compatible written permission exists.
 
 Security issues should be reported according to `SECURITY.md`.

@@ -11,7 +11,7 @@ WorkspaceKit Layout is an independent ComfyUI extension for professional node al
 
 The interaction direction comes from long-term professional use of Adobe Photoshop and Illustrator, where alignment is supported by clear reference modes, key objects, numeric spacing, compact contextual controls, shortcuts, smart guides, and flexible panels.
 
-Existing ComfyUI alignment extensions provide useful examples of full panels, floating toolbars, radial menus, stretching, distribution, and automatic layout. This project should study their behavior and licenses, then build a maintainable architecture rather than directly merging several extensions.
+Existing ComfyUI alignment extensions provide useful examples of full panels, floating toolbars, radial menus, stretching, distribution, and automatic layout. This project studies all three projects, but only NodeAligner is an approved GPL-3.0 code baseline. The first version restores its observable behavior before progressively extracting the target architecture; ComfyUI-Align and AlignLayout remain research-only without permission.
 
 ## MVP operations
 

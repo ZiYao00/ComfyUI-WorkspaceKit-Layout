@@ -33,6 +33,15 @@ temp/
 tmp/
 .ai-bridge/
 
+# Local, recoverable pre-change archives.  These are intentionally not part of
+# source control; see .codex-backups/README.md for the naming and placement rule.
+.codex-backups/
+
+# Local research evidence and working notes. Public contracts and provenance
+# summaries live in the tracked documentation instead.
+docs/reference/
+docs/research/
+
 # Secrets
 .env
 .env.*

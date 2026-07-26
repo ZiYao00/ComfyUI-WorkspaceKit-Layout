@@ -37,8 +37,14 @@ This repository owns node alignment, distribution, spacing, sizing, key-node beh
 
 ## Third-party code
 
-Before copying or adapting code, record repository, path, commit, scope, modifications, and license in `THIRD_PARTY_NOTICES.md`. Do not copy from alignment plugins until license compatibility is reviewed.
+`ComfyUI-WorkspaceKit-Layout` is GPL-3.0-only. `ComfyUI-WorkspaceKit` remains a separate repository under its own license; integration is limited to a generic, versioned public Panel API.
+
+- `ComfyUI-NodeAligner` is the approved first-version code baseline. Its GPL-3.0 code may be copied, modified, and redistributed here only with its copyright notice, GPL-3.0 license, fixed upstream commit, source paths, copied scope, and modifications recorded in `THIRD_PARTY_NOTICES.md`.
+- `ComfyUI-Align` may be studied but not copied or adapted without the author's explicit written permission.
+- `ComfyUI-AlignLayout` may be studied and used as a behavior-comparison target, but not copied or adapted until it has an explicit compatible license or written permission.
+- For NodeAligner, use **Copy First, Refactor Second**: first restore the selected upstream behavior with the smallest viable integration; add characterization tests; then replace one layer at a time. Do not rewrite an equivalent function merely because its code is old or architecturally imperfect.
+- Before adding more than 50 lines of equivalent functionality, document the existing source, license status, reuse scope, adaptation/local-rewrite comparison, and estimated reused versus new lines in the implementation report.
 
 ## Validation
 
-Add unit tests for pure layout calculations before UI integration. Test empty, single, two-item, multi-item, negative-coordinate, fractional-coordinate, equal-position, key-node, locked-item, zero-gap, and differing-size cases. Report all checks and `git status --short` after changes.
+For the copied NodeAligner baseline, first establish characterization tests and real-ComfyUI input/output records for its observable behavior. Once a responsibility is extracted, add unit tests for its new pure layout calculation before adding a new UI surface. Cover empty, single, two-item, multi-item, negative-coordinate, fractional-coordinate, equal-position, key-node, locked-item, zero-gap, and differing-size cases as those behaviors enter the migrated layer. Report all checks and `git status --short` after changes.

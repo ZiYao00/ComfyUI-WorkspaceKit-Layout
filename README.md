@@ -2,49 +2,44 @@
 
 English | [中文说明](README.zh-CN.md)
 
-WorkspaceKit Layout is a professional node alignment and layout extension for ComfyUI. It is designed around the workflow of desktop design applications: clear alignment references, key objects, numeric spacing, compact contextual tools, configurable commands, and optional integration with a modular workspace panel system.
+WorkspaceKit Layout is a local-first ComfyUI extension for node alignment and layout. It works as a useful standalone tool and, when a compatible `ComfyUI-WorkspaceKit` is installed, automatically becomes a hosted Layout tab without a duplicate primary sidebar entry.
 
-> Current status: **repository foundation / pre-alpha**. The plugin can be loaded by ComfyUI, but alignment commands and user-interface features have not been released yet.
+> Current status: **public alpha, 0.1.0a0**. It is usable for focused testing, but it is not a stable release or a compatibility promise for every ComfyUI installation. Back up important workflows before testing it.
 
-## Why this project exists
+## Current local baseline
 
-Existing ComfyUI alignment extensions demonstrate useful approaches such as full panels, floating toolbars, radial menus, distribution, and automatic layout. The remaining opportunity is to build a maintainable layout engine and expose the same commands consistently through multiple professional entry points.
+The current local build provides:
 
-WorkspaceKit Layout is not intended to be another isolated row of alignment buttons. Its goals are:
+- A `📐` sidebar entry and a standalone Layout panel.
+- Twelve NodeAligner-baseline commands: six alignments, horizontal/vertical distribution, maximum/minimum equal width, and maximum/minimum equal height.
+- A draggable floating toolbar with Pinned and Show-on-selection behavior.
+- An optional Top toolbar mode containing the eight frequent alignment/distribution commands.
+- A panel display-density slider for the command grid (18px–25px, persisted locally).
+- Chinese and English labels, tooltips, disabled states, and an independent hide/restore control.
+- A compatibility facade that reads legacy selection data without overwriting ComfyUI's real `selected_nodes` property.
 
-- Reliable alignment, distribution, spacing, and sizing behavior.
-- Explicit selection-bounds and key-node reference modes.
-- One command implementation shared by the full panel, Selection Toolbox, keybindings, and future radial menu.
-- One undo step for each batch operation.
-- Safe behavior for unsupported selections.
-- Independent installation.
-- Automatic optional integration with `ComfyUI-WorkspaceKit`.
+The current behavior is based on a copied GPL-3.0 NodeAligner baseline. New UI entry points forward to that verified baseline; this is deliberate until each behavior can be replaced with a tested Layout core.
 
-## Planned MVP
+## Product direction
 
-- Left, horizontal-center, right, top, vertical-center, and bottom alignment.
-- Horizontal and vertical distribution.
-- Numeric horizontal and vertical spacing.
-- Equal width, equal height, and equal size.
-- Key-node alignment.
-- Full layout panel.
-- Official ComfyUI commands and optional Selection Toolbox actions.
-- Standalone mode and WorkspaceKit integration mode.
-- Unit-tested layout calculations.
+Layout owns node-layout semantics and module content. WorkspaceKit will own docking, tab composition, panel lifecycle, settings aggregation, and workspace persistence. The same Layout B/C/D content must be usable in both hosts; the project must not maintain two independently implemented panels.
 
-## Relationship with WorkspaceKit
+The detailed, normative integration proposal is [WorkspaceKit Integration and Dual-Host Plan](docs/WORKSPACEKIT_INTEGRATION.md).
 
-The repositories are independent:
+## Current and future surfaces
 
-- Install only WorkspaceKit Layout to use its standalone ComfyUI entry point.
-- Install both plugins to register the layout panel inside WorkspaceKit automatically.
-- Disabling either plugin must not break the other.
-
-WorkspaceKit Layout never imports private WorkspaceKit modules. Integration uses a small versioned public API and falls back safely when that API is unavailable.
+| Surface | Current state |
+|---|---|
+| Standalone sidebar panel | Available locally |
+| Floating toolbar | Available locally |
+| ComfyUI Top toolbar | Available locally |
+| WorkspaceKit hosted tab | Available locally; automatic Provider claim when integration is enabled |
+| Reference / key node / fixed spacing | Planned |
+| Radial menu / automatic layout | Planned |
 
 ## Installation
 
-The repository is not ready for normal users yet. Development installation will use the standard ComfyUI custom-node layout:
+Use the standard ComfyUI custom-node layout:
 
 ```bash
 cd ComfyUI/custom_nodes
@@ -53,28 +48,24 @@ git clone https://github.com/ZiYao00/ComfyUI-WorkspaceKit-Layout.git
 
 Restart ComfyUI after installation.
 
-## Development
+For the best WorkspaceKit-family experience, install [ComfyUI-WorkspaceKit](https://github.com/ZiYao00/ComfyUI-WorkspaceKit) as well. Layout remains usable by itself; with a compatible WorkspaceKit installation it is automatically hosted as the `📐 Layout` tab instead of showing a duplicate primary sidebar entry.
 
-Read these files before implementation:
+## Current limitations
 
+- This is an early public alpha. Test it first on copied workflows or a test ComfyUI package.
+- The twelve baseline alignment and sizing commands are available; Reference, key-node, fixed-spacing, radial-menu, and automatic-layout features remain planned.
+- Hosted and integration-disabled standalone modes have been accepted in the test package. A fully isolated Layout-only Vendor visual run remains an explicit follow-up validation item.
+
+## Documentation
+
+- [Documentation map](docs/README.md)
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [Architecture](docs/ARCHITECTURE.md)
+- [WorkspaceKit integration and dual-host plan](docs/WORKSPACEKIT_INTEGRATION.md)
+- [Implementation standard](docs/IMPLEMENTATION_STANDARD.md)
 - [Roadmap](ROADMAP.md)
-- [Contributing](CONTRIBUTING.md)
-- [Agent rules](AGENTS.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-## Inspiration and credits
+## License and source provenance
 
-Product and interaction research may include:
-
-- ComfyUI-Align
-- ComfyUI-NodeAligner
-- ComfyUI-AlignLayout
-- Adobe Photoshop and Illustrator alignment and panel workflows
-- Official ComfyUI frontend extension APIs
-
-No implementation code from those extensions is included in this repository foundation. Any future copied or adapted code must be documented in `THIRD_PARTY_NOTICES.md` with source, commit, scope, modifications, and license.
-
-## License
-
-MIT License. Third-party code remains subject to its original license.
+This repository uses GPL-3.0. NodeAligner is the approved GPL-3.0 implementation baseline; copied or adapted code must retain its provenance record. ComfyUI-Align and ComfyUI-AlignLayout are research-only unless compatible permission is obtained. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
