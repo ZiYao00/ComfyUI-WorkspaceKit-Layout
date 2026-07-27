@@ -8,6 +8,10 @@
 - Fresh installations default to the compact Top toolbar presentation. Existing saved presentation choices are preserved.
 - Panel UI Template v1.2.1 now uses the same WorkspaceKit product header,
   compact control band, and slot spacing in hosted and standalone placement.
+- The initial NodeAligner baseline is being progressively replaced by tested
+  Layout-owned UI, Provider, geometry, and command-path modules; the remaining
+  compatibility bridge is retained until an equivalent replacement passes its
+  characterization tests.
 - A compatible installed WorkspaceKit automatically supplies its newer UI
   Template; Layout falls back to its generated Vendor copy when unavailable or
   incompatible. Layout-only Vendor visual acceptance remains a release gate.

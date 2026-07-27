@@ -8,8 +8,15 @@ Read these documents in this order when making implementation decisions:
 2. `PRODUCT_REQUIREMENTS.md` — approved product scope and user-facing behavior.
 3. `ARCHITECTURE.md` — target boundaries and progressive migration topology.
 4. `WORKSPACEKIT_INTEGRATION.md` — approved dual-host plan and the future public Panel API contract.
-5. `../THIRD_PARTY_NOTICES.md` — code provenance, license policy, and per-copy records.
-6. `../AGENTS.md` — repository operating rules for people and agents.
+5. `TESTING.md` — reproducible static checks, real-page acceptance boundaries, and regression rules.
+6. `../THIRD_PARTY_NOTICES.md` — code provenance, license policy, and per-copy records.
+7. `../AGENTS.md` — repository operating rules for people and agents.
+
+Chinese readers can use the matching public documents:
+
+- `../README.zh-CN.md` — Chinese product overview and installation guide.
+- `../ROADMAP.zh-CN.md` — Chinese roadmap and current priorities.
+- `WORKSPACEKIT_INTEGRATION.zh-CN.md` — Chinese dual-host and UI Template explanation.
 
 ## Public documentation boundary
 

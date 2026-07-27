@@ -7,6 +7,13 @@ use Semantic Versioning when its first public release is published.
 
 ## [Unreleased]
 
+### Documentation
+
+- Added a public testing log with static checks, Vendor verification, real-page
+  acceptance boundaries, and regression rules.
+- Added Chinese roadmap and dual-host documentation, and synchronized the
+  English README and terminology around the migrated NodeAligner baseline.
+
 ## [0.1.0a0] - 2026-07-27
 
 ### Added

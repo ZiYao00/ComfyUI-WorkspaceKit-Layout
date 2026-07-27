@@ -6,7 +6,7 @@ WorkspaceKit Layout is a local-first ComfyUI extension for node alignment and la
 
 > Current status: **public alpha, 0.1.0a0**. It is usable for focused testing, but it is not a stable release or a compatibility promise for every ComfyUI installation. Back up important workflows before testing it.
 
-## Current local baseline
+## Current implementation baseline
 
 The current local build provides:
 
@@ -18,11 +18,19 @@ The current local build provides:
 - Chinese and English labels, tooltips, disabled states, and an independent hide/restore control.
 - A compatibility facade that reads legacy selection data without overwriting ComfyUI's real `selected_nodes` property.
 
-The current behavior is based on a copied GPL-3.0 NodeAligner baseline. New UI entry points forward to that verified baseline; this is deliberate until each behavior can be replaced with a tested Layout core.
+The project initially used the NodeAligner GPL-3.0 implementation as a compatibility baseline. Through continued migration, the current UI, Provider, geometry calculations, and parts of the command path are now owned by Layout modules. The remaining compatibility bridge and directly migrated behavior are retained as stable boundaries and fallback paths. Further replacement will follow test evidence rather than risk a broad unverified rewrite. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for provenance and licensing.
 
 ## Product direction
 
-Layout owns node-layout semantics and module content. WorkspaceKit will own docking, tab composition, panel lifecycle, settings aggregation, and workspace persistence. The same Layout B/C/D content must be usable in both hosts; the project must not maintain two independently implemented panels.
+Layout owns node-layout semantics and module content. WorkspaceKit owns docking, tab composition, panel lifecycle, settings aggregation, and workspace persistence. The same Layout content must be usable in both hosts; the project must not maintain two independently implemented panels.
+
+From a user's perspective, the Layout panel has three content areas:
+
+- **Title and status area**: shows Layout, the current selection status, and feedback;
+- **Control area**: changes command-icon size and selects pinned floating, on-selection, or top-toolbar presentation;
+- **Command content area**: contains the twelve layout commands and future Reference, fixed-spacing, and automatic-layout features.
+
+In code these are the B (Header / Context), C (Controls), and D (Content) slots. Layout fills those tab-scoped slots; the host owns the outer tab navigation, docking, panel lifecycle, and workspace persistence.
 
 The detailed, normative integration proposal is [WorkspaceKit Integration and Dual-Host Plan](docs/WORKSPACEKIT_INTEGRATION.md).
 
@@ -50,11 +58,20 @@ Restart ComfyUI after installation.
 
 For the best WorkspaceKit-family experience, install [ComfyUI-WorkspaceKit](https://github.com/ZiYao00/ComfyUI-WorkspaceKit) as well. Layout remains usable by itself; with a compatible WorkspaceKit installation it is automatically hosted as the `📐 Layout` tab instead of showing a duplicate primary sidebar entry.
 
+### UI Template compatibility
+
+- Standalone Layout uses the Vendor UI Template shipped with its own release.
+- Hosted Layout prefers the current public UI Template supplied by WorkspaceKit.
+- Minor versions within the same Template major are compatible; an exact minor match is not required.
+- If WorkspaceKit is absent, incompatible, or cannot provide the required capabilities, Layout safely falls back to its bundled Vendor UI.
+- Layout never reads WorkspaceKit private files, private DOM, or internal state; cooperation happens through the public Provider API and UI Template capabilities.
+
 ## Current limitations
 
 - This is an early public alpha. Test it first on copied workflows or a test ComfyUI package.
 - The twelve baseline alignment and sizing commands are available; Reference, key-node, fixed-spacing, radial-menu, and automatic-layout features remain planned.
 - Hosted and integration-disabled standalone modes have been accepted in the test package. A fully isolated Layout-only Vendor visual run remains an explicit follow-up validation item.
+- The Layout settings Provider is currently only a public extension point; no empty settings dialog is presented until a setting has real behavior.
 
 ## Documentation
 
@@ -62,10 +79,11 @@ For the best WorkspaceKit-family experience, install [ComfyUI-WorkspaceKit](http
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [WorkspaceKit integration and dual-host plan](docs/WORKSPACEKIT_INTEGRATION.md)
+- [Chinese dual-host explanation](docs/WORKSPACEKIT_INTEGRATION.zh-CN.md)
 - [Implementation standard](docs/IMPLEMENTATION_STANDARD.md)
-- [Roadmap](ROADMAP.md)
+- [Roadmap](ROADMAP.md) · [中文路线图](ROADMAP.zh-CN.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## License and source provenance
 
-This repository uses GPL-3.0. NodeAligner is the approved GPL-3.0 implementation baseline; copied or adapted code must retain its provenance record. ComfyUI-Align and ComfyUI-AlignLayout are research-only unless compatible permission is obtained. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+This repository uses GPL-3.0. NodeAligner was the approved initial GPL-3.0 implementation baseline; progressively migrated or adapted code must retain its provenance record. ComfyUI-Align and ComfyUI-AlignLayout are research-only unless compatible permission is obtained. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

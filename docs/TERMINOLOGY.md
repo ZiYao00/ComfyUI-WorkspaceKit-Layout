@@ -15,6 +15,7 @@ are not translated.
 | Size matching | Match Largest Width, Match Smallest Width, Match Largest Height, Match Smallest Height | 统一为最大宽度、统一为最小宽度、统一为最大高度、统一为最小高度 | The current legacy size commands use saved node size, not collapsed visual size. |
 | Floating toolbar modes | Floating Toolbar (Pinned), Floating Toolbar (On Selection), Top Toolbar | 浮动工具条（固定显示）、浮动工具条（随选区显示）、顶部工具栏 | These are presentation modes, not different command behaviours. |
 | Global control visibility | Hide Layout Controls / Show Layout Controls | 隐藏排版控件 / 显示排版控件 | This is an explicit user visibility choice, separate from the selected presentation mode. |
+| Panel content areas | Title and Status / Controls / Command Content | 标题与状态区 / 控制区 / 命令内容区 | These are user-facing descriptions for the B (Header / Context), C (Controls), and D (Content) slots. The slot names remain implementation terminology. |
 
 ## Writing rules
 
