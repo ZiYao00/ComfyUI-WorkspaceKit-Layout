@@ -15,7 +15,8 @@ test("exposes the versioned public Layout provider contract", () => {
   });
   assert.equal(provider.apiVersion, 1);
   assert.equal(provider.id, WORKSPACEKIT_LAYOUT_PROVIDER_ID);
-  assert.equal(provider.icon, "📐");
+  assert.equal(provider.icon, "");
+  assert.equal(provider.iconKey, "layout");
   assert.equal(provider.tabLabel, "layout.tab");
   assert.equal(provider.tabTooltip, "layout.title");
   assert.equal(typeof provider.render, "function");
@@ -74,7 +75,7 @@ class FakeDocument {
 
 test("renders Layout-owned content with its own translator, never the host translator", () => {
   const document = new FakeDocument();
-  const layoutTranslate = (key, values = {}) => key === "layout.title"
+  const layoutTranslate = (key, values = {}) => key === "layout.title" || key === "layout.headerTitle"
     ? "Layout-owned title"
     : key === "layout.selected"
       ? `${values.count} Layout-owned selected`

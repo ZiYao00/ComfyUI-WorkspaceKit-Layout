@@ -48,8 +48,9 @@ export function ensureStandalonePanelStyles(document) {
     .workspacekit-layout-floating-action[aria-pressed="true"] { color:var(--workspace2-muted); background:color-mix(in srgb,var(--workspace2-border) 22%,transparent); border-color:var(--workspace2-border); }
     .workspacekit-layout-floating-action:hover { background:var(--comfy-menu-hover-bg,var(--p-list-option-hover-background,rgba(255,255,255,.075))); }
     .workspacekit-layout-command-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px; padding-top:2px; }
-    .workspacekit-layout-command { min-width:0; min-height:calc(var(--workspacekit-layout-command-icon-size,22px) + 17px); display:grid; place-items:center; border:.5px solid color-mix(in srgb,var(--workspace2-border) 84%,transparent); border-radius:6px; padding:6px; }
-    .workspacekit-layout-command:disabled { opacity:.42; cursor:not-allowed; }
+    .workspacekit-layout-command { --workspacekit-layout-command-available-opacity:1; --workspacekit-layout-command-disabled-opacity:.42; --workspacekit-layout-command-color:var(--p-text-color,var(--fg-color,#ddd)); --workspacekit-layout-command-disabled-color:var(--p-text-color,var(--fg-color,#ddd)); min-width:0; min-height:calc(var(--workspacekit-layout-command-icon-size,22px) + 17px); display:grid; place-items:center; color:var(--workspacekit-layout-command-color); opacity:var(--workspacekit-layout-command-available-opacity); border:.5px solid color-mix(in srgb,var(--workspace2-border) 84%,transparent); border-radius:6px; padding:6px; }
+    .workspacekit-layout-command[data-command-state="available"] { color:var(--p-text-color,var(--fg-color,#ddd)); opacity:1; filter:brightness(1.08); }
+    .workspacekit-layout-command[data-command-state="disabled"],.workspacekit-layout-command:disabled { color:var(--workspacekit-layout-command-disabled-color); opacity:var(--workspacekit-layout-command-disabled-opacity); cursor:not-allowed; }
     .workspacekit-layout-command svg { width:var(--workspacekit-layout-command-icon-size,22px); height:var(--workspacekit-layout-command-icon-size,22px); max-width:100%; max-height:100%; }
     .workspacekit-layout-command svg path { fill:currentColor !important; }
     .workspacekit-layout-host-header { flex:0 0 auto; padding:10px 10px 0; }

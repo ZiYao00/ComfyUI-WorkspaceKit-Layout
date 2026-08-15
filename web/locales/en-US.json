@@ -1,5 +1,6 @@
 {
-  "layout.title": "WorkspaceKit Layout",
+  "layout.title": "WK Layout",
+  "layout.headerTitle": "Layout",
   "layout.tab": "Layout",
   "layout.section.align": "Align",
   "layout.section.distribution": "Distribution",

@@ -18,12 +18,32 @@
 
 ## Next implementation priorities
 
-1. Complete the Layout-only Vendor and theme visual acceptance matrix, then add
-   real settings only when they change behaviour: default presentation, reset
-   command size, and later layout preferences.
-2. Extend Geometry and Selection services to treat a WorkspaceKit group as one movable layout target without moving only its frame.
-3. Add automatic graph layout as a separately previewable, one-undo operation based on connection direction.
-4. Add named combination presets such as equal maximum size plus alignment/distribution; presets must run as one geometry transaction and one undo step.
+1. Complete the Layout-only Vendor and theme visual acceptance matrix.
+2. Add real settings only when they change behaviour: default presentation,
+   reset command size, and later layout preferences.
+3. Establish the ComfyUI / frontend / WorkspaceKit compatibility matrix and
+   keep a safe Vendor fallback for unsupported hosts.
+4. Extend Geometry and Selection services to treat a WorkspaceKit group as one
+   movable layout target without moving only its frame.
+5. Add automatic graph layout as a separately previewable, one-undo operation
+   based on connection direction.
+6. Add named combination presets such as equal maximum size plus
+   alignment/distribution; presets must run as one geometry transaction and one
+   undo step.
+
+The execution order is fixed as follows:
+
+```text
+Layout-only Vendor visual acceptance
+→ real settings
+→ compatibility matrix
+→ WorkspaceKit group layout
+→ automatic layout
+→ combination commands
+```
+
+Radial-menu work remains a recorded future surface until the presentation-mode
+registry and the preceding acceptance gates are complete.
 
 ## Phase 0 — Research and audit
 

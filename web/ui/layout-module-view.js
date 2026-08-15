@@ -114,7 +114,7 @@ export function renderLayoutModuleView({
   const onToggle = () => { toggleToolbar?.(); refresh(); };
   const onHostMode = (mode) => { setToolbarMode?.(mode); refresh(); };
 
-  const header = ui.createModuleHeader({ title: translate("layout.title") });
+  const header = ui.createModuleHeader({ title: translate("layout.headerTitle") });
   status = header.status;
   setStatus = header.setStatus;
   densityControl = ui.createRangeControl({
@@ -131,7 +131,7 @@ export function renderLayoutModuleView({
     options: modeSpecs.map(([value, key]) => ({
       id: value,
       label: translate(key),
-      content: trustedIcon(document, presentationIcon(value)),
+      content: trustedIcon(document, presentationIcon(`layout.toolbar.mode.${value}`)),
     })),
     onChange: onHostMode,
   });
@@ -142,7 +142,7 @@ export function renderLayoutModuleView({
   });
   toggle = ui.createIconButton({
     label: translate("layout.toolbar.hideAll"),
-    content: trustedIcon(document, presentationIcon("hide")),
+    content: trustedIcon(document, presentationIcon("layout.toolbar.hide")),
     onPress: onToggle,
   });
   const context = ui.createControlRow({
@@ -170,7 +170,11 @@ export function renderLayoutModuleView({
   refresh = () => {
     const state = commandState("workspacekit.layout.align.left");
     setStatus(translate("layout.selected", { count: state.selectedCount }));
-    for (const item of buttons) item.button.disabled = !commandState(item.id).enabled;
+    for (const item of buttons) {
+      const enabled = commandState(item.id).enabled;
+      item.button.disabled = !enabled;
+      item.button.dataset.commandState = enabled ? "available" : "disabled";
+    }
     const toolbar = toolbarState?.() ?? { visible: false, mode: "pinned" };
     modeControl?.setValue(toolbar.mode || "pinned");
     for (const mode of modes) {
@@ -185,7 +189,7 @@ export function renderLayoutModuleView({
     toggle.setAttribute("aria-pressed", String(userHidden));
     toggle.title = label;
     toggle.setAttribute("aria-label", label);
-    replaceTrustedIcon(toggle, document, presentationIcon(userHidden ? "show" : "hide"));
+    replaceTrustedIcon(toggle, document, presentationIcon(userHidden ? "layout.toolbar.show" : "layout.toolbar.hide"));
   };
   const applyDensity = (value, persist = false) => {
     const size = normalizedCommandIconSize(value);

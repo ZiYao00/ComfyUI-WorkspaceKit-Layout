@@ -6,6 +6,17 @@ const icons = Object.freeze({
   show: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="3"/></svg>',
 });
 
+// Layout keeps these small presentation glyphs local because they describe
+// Layout-only toolbar states. Callers name the action, not the SVG asset, so a
+// future shared Icon Kit can replace the assets without changing panel logic.
+export const LAYOUT_PRESENTATION_ICON_SEMANTICS = Object.freeze({
+  "layout.toolbar.mode.pinned": "pinned",
+  "layout.toolbar.mode.selection": "selection",
+  "layout.toolbar.mode.top": "top",
+  "layout.toolbar.hide": "hide",
+  "layout.toolbar.show": "show",
+});
+
 export function presentationIcon(name) {
-  return icons[name] || icons.top;
+  return icons[LAYOUT_PRESENTATION_ICON_SEMANTICS[name] || name] || icons.top;
 }

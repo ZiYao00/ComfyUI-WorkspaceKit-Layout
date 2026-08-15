@@ -43,6 +43,7 @@ export function createTopToolbarAdapter({ app, commandState, executeCommand, tra
       const label = translate(definition.labelKey);
       const icon = legacyLayoutCommandIcon(commandId);
       button.disabled = !state.enabled;
+      button.dataset.commandState = state.enabled ? "available" : "disabled";
       button.title = translate(definition.descriptionKey);
       button.setAttribute("aria-label", label);
       if (icon && button.innerHTML !== icon) button.innerHTML = icon;

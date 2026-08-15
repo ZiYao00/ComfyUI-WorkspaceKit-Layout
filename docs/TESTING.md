@@ -5,6 +5,12 @@ It distinguishes static/module evidence from real ComfyUI page acceptance. A
 test-package result does not automatically prove compatibility with every
 ComfyUI version or with an isolated installation.
 
+## 2026-08-01 - WK suite naming and host-path regression
+
+- README terminology now identifies this project as **WK Layout / WK 版式**, the layout module of the WK Suite. The repository name, Vendor directory, Provider ID, and compatibility contracts remain unchanged.
+- The complete current module suite passed: 21 tests across geometry, command routing, shared module view, standalone Vendor resolution, compatible-host preference, adapter registration, and Provider rendering.
+- On the running test package at `http://127.0.0.1:8190/`, the Layout provider appeared as the hosted WorkspaceKit Layout tab. Its title/status area, command-size slider, three presentation modes, control toggle, and twelve commands rendered. This rechecks the live hosted path; the previously recorded standalone/four-appearance matrix remains the applicable visual acceptance evidence.
+
 ## 2026-07-27 - Documentation baseline
 
 - Added this public testing log so the repository has one place for current
@@ -12,6 +18,66 @@ ComfyUI version or with an isolated installation.
 - Added Chinese roadmap and dual-host documentation; README links were checked
   against the local repository.
 - No runtime behavior was changed in this documentation batch.
+
+## 2026-07-27 - Presentation-state batch 1
+
+- Documented the fixed implementation order: Layout-only Vendor visual
+  acceptance → real settings → compatibility matrix → WorkspaceKit group
+  layout → automatic layout → combination commands.
+- Layout now has canonical presentation and visibility storage keys; legacy
+  NodeAligner keys are read only for one-time migration and remain synchronized
+  only while the compatibility shell exists.
+- Fresh installations continue to default to Top toolbar with Layout controls
+  visible. Existing explicit choices are preserved during migration.
+- Runtime page acceptance for this batch is still pending; static checks must
+  be run before the next test-package launch.
+
+## 2026-07-27 - Startup toolbar style batch 2
+
+- Added an early document-level containment guard for the copied NodeAligner
+  toolbar. It is installed at module evaluation, before the canvas poll can
+  create `#alignment-buttons`.
+- The compatibility toolbar's Shadow DOM, SVG commands, and behavior remain
+  unchanged; this batch only addresses first-paint sizing/containment.
+- Runtime acceptance must compare a cold test-package start with opening and
+  closing the Layout panel; the initial and settled toolbar geometry should be
+  identical.
+
+## 2026-07-27 - Command availability batch 3
+
+- Top-toolbar and sidebar command buttons now expose the same
+  `data-command-state` values: `available` or `disabled`.
+- Both surfaces use shared Layout command color/opacity tokens. This is an
+  availability treatment, not a persistent selected state for action buttons.
+- Runtime acceptance must compare the same selection in the sidebar and top
+  toolbar, including four or more nodes and an empty selection.
+
+## 2026-07-27 - WorkspaceKit overlay containment fix
+
+- Pre-change full snapshot: `.codex-backups/90-full-snapshots/ComfyUI-WorkspaceKit-Layout-before-overlay-fix-r1-20260727-130322.zip` (SHA-256 `3015840573B0966359DE87DDFDA48399844E0FC44120184762A6A60F6FCF83B0`).
+- Root cause confirmed in the live page: the legacy `#alignment-buttons` toolbar used an extreme z-index and remained an independent pointer-event surface over WorkspaceKit's top strip. Lowering z-index alone was insufficient because the WorkspaceKit transparent surface does not rely on a positive stacking level.
+- `node_info.js` now keeps the legacy toolbar below WorkspaceKit-managed surfaces (`z-index: 1000`) and adds a document-level `body:has(.workspace2-panel)` guard that hides and disables pointer events only while WorkspaceKit owns the sidebar. Standalone Layout remains unchanged.
+- The singleton boot style is refreshed instead of returning stale CSS, and `main.js` uses a cache-busted compatibility import so a running browser cannot silently keep the old overlay rule.
+- Static verification passed: Layout JavaScript syntax, all Layout module tests, `git diff --check`, and WorkspaceKit tests.
+- Real test-package acceptance passed on a fresh `http://127.0.0.1:8190/` page: WorkspaceKit panel open → both legacy toolbar instances reported `visibility: hidden` and `pointer-events: none`; the WorkspaceKit Settings dialog opened successfully. After native group conversion, `.workspace2-group-overlay` count was `0`.
+
+## 2026-07-27 - Sidebar availability contrast batch 4
+
+- Raised the sidebar's available-state color to the same primary text basis as
+  the Top toolbar and added a small contrast lift.
+- Disabled-state opacity remains unchanged; this does not introduce a selected
+  or toggle state for action commands.
+- Runtime acceptance: compare identical selections in both surfaces in the
+  same theme and confirm available icons are visually equivalent.
+
+## 2026-07-27 - Sidebar SVG color batch 5
+
+- Corrected the actual WorkspaceKit UI Template command selector rather than
+  the retired standalone command class.
+- Layout command SVG paths now use `currentColor`, matching the Top toolbar;
+  available and disabled opacity are explicitly aligned.
+- Runtime acceptance must verify both hosted and standalone panels because
+  both use the shared Layout module style.
 
 ## Static and module checks
 

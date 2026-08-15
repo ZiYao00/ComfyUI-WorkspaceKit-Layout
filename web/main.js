@@ -20,7 +20,7 @@ import {
   legacyFloatingToolbarState,
   setLegacyFloatingToolbarMode,
   toggleLegacyFloatingToolbar,
-} from "./legacy/nodealigner/node_info.js";
+} from "./legacy/nodealigner/node_info.js?overlayFix=20260727_r1";
 
 const EXTENSION_NAME = "WorkspaceKit.Layout";
 let canvasBridgeTimer = null;

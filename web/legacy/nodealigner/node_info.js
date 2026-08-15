@@ -4,6 +4,43 @@ import {
     distributeNodesByVisualBounds,
 } from "../../core/geometry-service.js";
 
+const LEGACY_TOOLBAR_BOOT_STYLE_ID = "workspacekit-layout-legacy-toolbar-boot-style";
+function ensureLegacyToolbarBootStyles(document = globalThis.document) {
+    if (!document?.createElement || !document?.head) return false;
+    const cssText = `
+        #alignment-buttons { box-sizing:border-box; max-width:calc(100vw - 20px); max-height:46px; contain:layout paint; }
+        #alignment-buttons[hidden] { display:none !important; }
+        /*
+         * WorkspaceKit owns the shared sidebar surface when it is present.
+         * Do not let the legacy floating toolbar cover that surface, even
+         * when an older saved toolbar position is in the top-left corner.
+         * Without WorkspaceKit, the standalone Layout toolbar is unchanged.
+         */
+        body:has(.workspace2-panel) #alignment-buttons {
+            visibility:hidden !important;
+            pointer-events:none !important;
+        }
+    `;
+    const existing = document.getElementById?.(LEGACY_TOOLBAR_BOOT_STYLE_ID);
+    if (existing) {
+        // A cache-busted module may be loaded after an older copy already
+        // created the singleton style node. Refresh its text instead of
+        // silently keeping stale cross-plugin rules.
+        existing.textContent = cssText;
+        return true;
+    }
+    const style = document.createElement("style");
+    style.id = LEGACY_TOOLBAR_BOOT_STYLE_ID;
+    style.textContent = cssText;
+    document.head.append(style);
+    return true;
+}
+
+// Install host containment before the canvas poll can create the copied
+// NodeAligner toolbar. The Shadow DOM keeps its behavior and command markup;
+// this only closes the startup style gap.
+ensureLegacyToolbarBootStyles();
+
 const alignBottomSvg = `<svg t="1725534360155" class="icon" viewBox="0 0 1170 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1662" width="100%"><path d="M1170.285714 987.428571a36.571429 36.571429 0 0 0-36.571428-36.571428H36.571429a36.571429 36.571429 0 0 0 0 73.142857h1097.142857a36.571429 36.571429 0 0 0 36.571428-36.571429z m-219.428571-146.285714v-512a36.571429 36.571429 0 0 0-36.571429-36.571428h-219.428571a36.571429 36.571429 0 0 0-36.571429 36.571428v512a36.571429 36.571429 0 0 0 36.571429 36.571429h219.428571a36.571429 36.571429 0 0 0 36.571429-36.571429z m-438.857143 0V36.571429a36.571429 36.571429 0 0 0-36.571429-36.571429h-219.428571a36.571429 36.571429 0 0 0-36.571429 36.571428v804.571428a36.571429 36.571429 0 0 0 36.571429 36.571429h219.428571a36.571429 36.571429 0 0 0 36.571429-36.571429z" fill="#666666" p-id="1663"></path></svg>`;
 const alignCenterHorizontallySvg = `<svg t="1725534379860" class="icon" viewBox="0 0 1243 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2250" width="100%"><path d="M548.571429 472.356571h146.285714V231.643429a36.571429 36.571429 0 0 1 36.571428-36.571429h219.428572a36.571429 36.571429 0 0 1 36.571428 36.571429v240.713142h179.785143a39.643429 39.643429 0 0 1 0 79.286858H987.428571v240.713142a36.571429 36.571429 0 0 1-36.571428 36.571429h-219.428572a36.571429 36.571429 0 0 1-36.571428-36.571429V551.643429h-146.285714V950.857143a36.571429 36.571429 0 0 1-36.571429 36.571428H292.571429a36.571429 36.571429 0 0 1-36.571429-36.571428V551.643429H76.214857a39.643429 39.643429 0 1 1 0-79.286858H256V73.142857A36.571429 36.571429 0 0 1 292.571429 36.571429h219.428571a36.571429 36.571429 0 0 1 36.571429 36.571428v399.213714z" fill="#666666" p-id="2251"></path></svg>`;
 const alignCenterVerticallySvg = `<svg t="1725534363707" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="1809" width="100%"><path d="M477.312 576V448H266.688a32 32 0 0 1-32-32v-192a32 32 0 0 1 32-32h210.624V34.688a34.688 34.688 0 0 1 69.376 0V192h210.624a32 32 0 0 1 32 32v192a32 32 0 0 1-32 32H546.688v128H896a32 32 0 0 1 32 32v192a32 32 0 0 1-32 32H546.688v157.312a34.688 34.688 0 1 1-69.376 0V832H128a32 32 0 0 1-32-32v-192A32 32 0 0 1 128 576h349.312z" fill="#666666" p-id="1810"></path></svg>`;
@@ -41,13 +78,22 @@ const LEGACY_COMMAND_TOOLTIP_KEYS = {
 };
 let toolbarTranslate = (key) => DEFAULT_TOOLBAR_STRINGS[key] || key;
 
+// Layout owns the presentation state. The NodeAligner keys remain readable
+// only as a one-time compatibility source for existing local installations.
+const LAYOUT_PRESENTATION_MODE_KEY = 'WorkspaceKitLayoutPresentationMode';
+const LAYOUT_CONTROLS_HIDDEN_KEY = 'WorkspaceKitLayoutControlsHidden';
+const LEGACY_PRESENTATION_MODE_KEY = 'NodeAlignerToolbarMode';
+const LEGACY_PERMANENT_KEY = 'NodeAlignerIsPermanent';
+const LEGACY_HIDDEN_KEY = 'WorkspaceKitLayoutFloatingToolbarHidden';
+
 const ButtonManager = {
     isInitialized: false, // 检查是否已经初始化
     buttonContainer: null, // 保存按钮容器
     contextMenu: null, // 右键菜单
     isPermanent: false,
     displayMode: 'top',
-    modeStorageKey: 'NodeAlignerToolbarMode',
+    modeStorageKey: LAYOUT_PRESENTATION_MODE_KEY,
+    legacyModeStorageKey: LEGACY_PRESENTATION_MODE_KEY,
     initialX: 0,  // 初始位置X
     initialY: 0,  // 初始位置Y
     dragStartX: 0, // 拖拽开始时的X
@@ -56,7 +102,8 @@ const ButtonManager = {
     hasShownTooltip: false, // 检查是否已经显示过提示
     isShow: false, // Top-toolbar mode does not render the floating toolbar
     isUserHidden: false, // 用户从关闭按钮主动隐藏
-    visibilityStorageKey: 'WorkspaceKitLayoutFloatingToolbarHidden',
+    visibilityStorageKey: LAYOUT_CONTROLS_HIDDEN_KEY,
+    legacyVisibilityStorageKey: LEGACY_HIDDEN_KEY,
     translationElements: null,
     // 初始化按钮
     init() {
@@ -93,7 +140,13 @@ const ButtonManager = {
                 box-shadow: 0 8px 24px rgba(0,0,0,.18);
                 padding: 4px;
                 border-radius: 6px;
-                z-index: 9999999999;
+                /*
+                 * Keep the legacy floating toolbar above the canvas, but
+                 * below WorkspaceKit's managed panel layer (1100). The old
+                 * extreme z-index allowed a saved top-left position to cover
+                 * WorkspaceKit tabs and Settings across plugin boundaries.
+                 */
+                z-index: 1000;
                 width: max-content;
                 height: 38px;
             }
@@ -307,9 +360,21 @@ const ButtonManager = {
         }
 
         // Initialize visibility state
-        let isPermanent = localStorage.getItem('NodeAlignerIsPermanent');
-        const storedMode = localStorage.getItem(this.modeStorageKey);
-        this.isUserHidden = localStorage.getItem(this.visibilityStorageKey) === '1';
+        let storedMode = localStorage.getItem(this.modeStorageKey);
+        if (!['pinned', 'selection', 'top'].includes(storedMode)) {
+            const legacyMode = localStorage.getItem(this.legacyModeStorageKey);
+            const legacyPermanent = localStorage.getItem(LEGACY_PERMANENT_KEY);
+            storedMode = ['pinned', 'selection', 'top'].includes(legacyMode)
+                ? legacyMode
+                : (legacyPermanent === '1' ? 'pinned' : legacyPermanent === '0' ? 'selection' : null);
+            if (storedMode) localStorage.setItem(this.modeStorageKey, storedMode);
+        }
+        let hiddenValue = localStorage.getItem(this.visibilityStorageKey);
+        if (hiddenValue === null) {
+            hiddenValue = localStorage.getItem(this.legacyVisibilityStorageKey);
+            if (hiddenValue !== null) localStorage.setItem(this.visibilityStorageKey, hiddenValue);
+        }
+        this.isUserHidden = hiddenValue === '1';
         if (['pinned', 'selection', 'top'].includes(storedMode)) {
             this.displayMode = storedMode;
             this.isPermanent = storedMode === 'pinned';
@@ -441,7 +506,10 @@ const ButtonManager = {
         this.isUserHidden = false;
         localStorage.removeItem(this.visibilityStorageKey);
         localStorage.setItem(this.modeStorageKey, normalizedMode);
-        localStorage.setItem('NodeAlignerIsPermanent', this.isPermanent ? '1' : '0');
+        // Keep the legacy key synchronized while the compatibility shell is
+        // still present; it is no longer the source of truth.
+        localStorage.setItem(this.legacyModeStorageKey, normalizedMode);
+        localStorage.setItem(LEGACY_PERMANENT_KEY, this.isPermanent ? '1' : '0');
         if (normalizedMode !== 'pinned') {
             this.hide();
             return;

@@ -3,6 +3,7 @@ import test from "node:test";
 
 import { resolveStandalonePanelUi } from "../web/ui/standalone-layout-panel.js";
 import { createPanelUiTemplateContract } from "../web/vendor/workspacekit-ui/compatibility.js";
+import { PANEL_UI_TEMPLATE_VERSION } from "../web/vendor/workspacekit-ui/version.js";
 
 class FakeElement {
   constructor() {
@@ -23,7 +24,7 @@ class FakeDocument {
 
 test("uses the shipped Vendor UI Template when WorkspaceKit is unavailable", () => {
   const ui = resolveStandalonePanelUi(new FakeDocument(), {});
-  assert.equal(ui.version, "1.3.0");
+  assert.equal(ui.version, PANEL_UI_TEMPLATE_VERSION);
   assert.equal(typeof ui.createStandaloneShell, "function");
   assert.equal(typeof ui.createContentSlots, "function");
 });
@@ -65,6 +66,6 @@ test("uses the shipped Vendor when a pure WorkspaceKit 2.0 host cannot satisfy v
   const ui = resolveStandalonePanelUi(document, {
     WorkspaceKitPanelUITemplate: { supports: (major) => major === 2, create: () => pureV2 },
   });
-  assert.equal(ui.version, "1.3.0");
+  assert.equal(ui.version, PANEL_UI_TEMPLATE_VERSION);
   assert.notEqual(ui, pureV2);
 });

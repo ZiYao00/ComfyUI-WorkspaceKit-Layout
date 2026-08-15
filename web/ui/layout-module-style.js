@@ -25,6 +25,19 @@ export const LAYOUT_MODULE_CSS = `
     max-width: 100% !important;
     max-height: 100% !important;
   }
+  /* The copied NodeAligner SVGs carry a legacy #666666 fill. The top-toolbar
+     adapter already maps its paths to currentColor; apply the same mapping to
+     the WorkspaceKit UI Template command surface. */
+  .workspacekit-ui-command {
+    color: var(--p-text-color, var(--fg-color, #ddd));
+    opacity: 1;
+  }
+  .workspacekit-ui-command .workspacekit-layout-icon > svg path {
+    fill: currentColor !important;
+  }
+  .workspacekit-ui-command:disabled {
+    opacity: .42;
+  }
   /* The presentation controls beside the density range are not command-grid
      buttons. Give their inline SVGs an explicit square box and stroke policy;
      otherwise browser-default SVG sizing can compress the viewBox differently

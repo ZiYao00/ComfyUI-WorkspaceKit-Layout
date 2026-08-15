@@ -1,5 +1,6 @@
 {
-  "layout.title": "WorkspaceKit 排版",
+  "layout.title": "WK 版式",
+  "layout.headerTitle": "版式",
   "layout.tab": "排版",
   "layout.section.align": "对齐",
   "layout.section.distribution": "分布",

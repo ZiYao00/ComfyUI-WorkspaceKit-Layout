@@ -40,8 +40,9 @@ export function createWorkspaceKitLayoutProvider({
   return Object.freeze({
     apiVersion: WORKSPACEKIT_LAYOUT_PROVIDER_VERSION,
     id: WORKSPACEKIT_LAYOUT_PROVIDER_ID,
-    title: "Layout",
-    icon: "📐",
+    title: "WK Layout",
+    icon: "",
+    iconKey: "layout",
     // WorkspaceKit must not import Layout locale files. The Provider resolves
     // its own current-language title and retains title as a safe fallback.
     getTitle: () => translate("layout.title"),
