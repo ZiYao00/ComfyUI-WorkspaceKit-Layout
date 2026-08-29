@@ -16,7 +16,7 @@ function ensureLegacyToolbarBootStyles(document = globalThis.document) {
          * when an older saved toolbar position is in the top-left corner.
          * Without WorkspaceKit, the standalone Layout toolbar is unchanged.
          */
-        body:has(.workspace2-panel) #alignment-buttons {
+        body:has(.workspace2-shell) #alignment-buttons {
             visibility:hidden !important;
             pointer-events:none !important;
         }
@@ -379,10 +379,6 @@ const ButtonManager = {
             this.displayMode = storedMode;
             this.isPermanent = storedMode === 'pinned';
             storedMode === 'pinned' ? this.show() : this.hide();
-        } else if (isPermanent) {
-            this.isPermanent = isPermanent === '1';
-            this.displayMode = this.isPermanent ? 'pinned' : 'selection';
-            this.isPermanent ? this.show() : this.hide();
         } else {
             // A fresh installation uses the compact official top toolbar.
             // Existing explicit NodeAligner/Layout choices above remain intact.

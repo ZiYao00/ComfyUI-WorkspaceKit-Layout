@@ -137,3 +137,10 @@ WorkspaceKit repository to run the plugin.
 4. Keep standalone and hosted acceptance separate; passing one does not prove the other.
 5. If two or three evidence-backed repair attempts cannot stabilize one batch,
    restore the immediately preceding backup instead of adding more patches.
+
+## 2026-08-15 - WK top Strip legacy-toolbar containment
+
+- Pre-change source backup: `.codex-backups/10-ui-canvas/ComfyUI-WorkspaceKit-Layout-before-floating-toolbar-host-containment-20260815-220000.zip` (SHA-256 `77D16CCAF153685E80F928130DD5F5B391B353B5878BA364F69264919B27795C`).
+- Root cause: the legacy `#alignment-buttons` host guard targeted `.workspace2-panel`, which is no longer the active WorkspaceKit shell class. The actual shell is `.workspace2-shell`, so the toolbar stayed visible above the shared top Strip.
+- Corrected only that containment selector and added a source regression assertion which rejects the stale selector. All seven Layout module-contract files, `python -m compileall -q __init__.py`, and `git diff --check` passed.
+- Fresh test-package page at `http://127.0.0.1:8190/`: with WorkspaceKit opened, the legacy toolbar reported `visibility: hidden` and `pointer-events: none`; hit-testing the top Strip resolved to the active WK tab. The standalone Layout path was not changed or claimed by this fix.

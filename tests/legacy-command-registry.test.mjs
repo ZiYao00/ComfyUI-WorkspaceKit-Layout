@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 import {
@@ -77,4 +78,18 @@ test("normalizes ComfyUI locales to the supported bilingual set", () => {
   assert.equal(normalizeLocale("zh-CN"), "zh-CN");
   assert.equal(normalizeLocale("zh-TW"), "zh-CN");
   assert.equal(normalizeLocale("en-US"), "en-US");
+});
+
+test("keeps the legacy floating toolbar out of an active WorkspaceKit shell", async () => {
+  const source = await readFile(new URL("../web/legacy/nodealigner/node_info.js", import.meta.url), "utf8");
+  assert.match(source, /body:has\(\.workspace2-shell\) #alignment-buttons/);
+  assert.doesNotMatch(source, /body:has\(\.workspace2-panel\) #alignment-buttons/);
+});
+
+test("does not evaluate an undeclared legacy toolbar state during module startup", async () => {
+  const source = await readFile(new URL("../web/legacy/nodealigner/node_info.js", import.meta.url), "utf8");
+  // `storedMode` already folds the former NodeAligner permanent-mode key into
+  // the current three-state mode. A later bare `isPermanent` reference aborts
+  // the entire ESM module before Layout can register its Provider.
+  assert.doesNotMatch(source, /else if \(isPermanent\)/);
 });
