@@ -2,9 +2,11 @@
 
 [English](README.md) | 中文说明
 
+> ⚠️ **本仓库已归档。** 独立开发已迁移至 [ComfyUI-WorkspaceKit](https://github.com/ZiYao00/ComfyUI-WorkspaceKit)。本仓库仅作为只读历史快照保留；后续更新请使用主 WorkspaceKit 仓库。
+
 WK 版式是 **WK 套件** 的排版模块，也是一个本地优先的 ComfyUI 节点对齐与排版插件。它可独立运行；安装兼容的 `ComfyUI-WorkspaceKit` 后，会自动作为 WK 工作区内的“版式”标签页运行，且不会保留重复的主侧边栏入口。
 
-> 当前状态：**公开 Alpha，0.1.0a0**。它可用于聚焦测试，但不是稳定版本，也不承诺兼容所有 ComfyUI 安装环境。测试前请备份重要工作流。
+> 归档时的历史状态：**公开 Alpha，0.1.0a0**。该版本仅供参考，不承诺兼容所有 ComfyUI 安装环境。
 
 ## 当前功能基线
 

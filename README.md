@@ -2,9 +2,11 @@
 
 English | [中文说明](README.zh-CN.md)
 
+> ⚠️ **Archived repository.** Independent development has moved to [ComfyUI-WorkspaceKit](https://github.com/ZiYao00/ComfyUI-WorkspaceKit). This repository is retained as a read-only historical snapshot; use the main WorkspaceKit repository for future updates.
+
 WK Layout is the layout module of the **WK Suite**: a local-first ComfyUI extension for node alignment and layout. It works as a useful standalone tool and, when a compatible `ComfyUI-WorkspaceKit` is installed, automatically becomes a hosted Layout tab without a duplicate primary sidebar entry.
 
-> Current status: **public alpha, 0.1.0a0**. It is usable for focused testing, but it is not a stable release or a compatibility promise for every ComfyUI installation. Back up important workflows before testing it.
+> Historical status at archival: **public alpha, 0.1.0a0**. It is retained for reference only and is not a compatibility promise for every ComfyUI installation.
 
 ## Current implementation baseline
 
